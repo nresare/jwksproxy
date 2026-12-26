@@ -13,7 +13,7 @@ use p256::{
 };
 use rand::TryRng;
 use rand::rngs::SysRng;
-use rsa::{BoxedUint, RsaPublicKey};
+use rsa::{BoxedUint, PublicKey};
 use serde_json::{Value, json};
 use std::time::Duration;
 use x509_cert::builder::profile;
@@ -85,7 +85,7 @@ fn decode_boxed_uint(fields: &Value, name: &str) -> Result<BoxedUint, Error> {
 
 fn public_key(key: &Value) -> anyhow::Result<SubjectPublicKeyInfoOwned> {
     let encoded = match field(key, "kty")? {
-        "RSA" => RsaPublicKey::new(decode_boxed_uint(key, "n")?, decode_boxed_uint(key, "e")?)?
+        "RSA" => PublicKey::new(decode_boxed_uint(key, "n")?, decode_boxed_uint(key, "e")?)?
             .to_public_key_der()?,
         "EC" => {
             let curve = field(key, "crv")?;
@@ -187,7 +187,7 @@ mod tests {
     #[test]
     fn supports_rsa_public_keys() -> anyhow::Result<()> {
         // Fixed public key: this test exercises encoding, not RSA key generation.
-        let public = RsaPublicKey::from_public_key_pem(
+        let public = PublicKey::from_public_key_pem(
             "-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvSR+XY9rMsRgj7yrz847
 j5drDUKH5G7FrY5gXj9gUerAw4uUE00Zco901P12t5JMDB+J9jqNF/UtMP/sDf86
@@ -204,7 +204,7 @@ LQIDAQAB
             "e": URL_SAFE_NO_PAD.encode(public.e().to_be_bytes_trimmed_vartime())
         }]});
         let (_, cert) = transform_certificate(&document)?;
-        let certified = RsaPublicKey::from_public_key_der(
+        let certified = PublicKey::from_public_key_der(
             &cert.tbs_certificate().subject_public_key_info().to_der()?,
         )?;
         assert_eq!(certified, public);

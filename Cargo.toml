@@ -6,9 +6,9 @@ license = "MIT"
 
 [dependencies]
 anyhow = "1.0"
-arc-swap = "1.7"
+arc-swap = "1.9"
 axum = "0.8"
-axum-server = { version = "0.8", features = ["tls-rustls-no-provider"] }
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
 rustls-graviola = "0.4"
 clap = { version = "4.6", features = ["derive"] }
@@ -27,10 +27,10 @@ base64 = "0.23"
 p256 = { version = "0.14", features = ["ecdsa", "pkcs8"] }
 p384 = { version = "0.14", default-features = false, features = ["arithmetic", "pkcs8", "std"] }
 p521 = { version = "0.14", default-features = false, features = ["arithmetic", "pkcs8", "std"] }
-rsa = "0.10.0-rc.19"
+rsa = "0.10.0"
 x509-cert = { version = "0.3", features = ["builder"] }
 
 # Enable SHA-256 algorithm identifiers for X.509 ECDSA signatures.
 sha2 = { version = "0.11", features = ["oid"] }
 
-authzoo-server = "0.1.1"
+authzoo-server = "0.1"
